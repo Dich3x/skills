@@ -13,8 +13,8 @@ For a weekly retrospective and next-week plan use `weekly-learning-review`. Keep
 
 ## Workflow
 
-1. Start with the user’s goals and current evidence. For knowledge and recall, use Obsidian theory, corrected errors, review dates and help levels via `obsidian-learning`. Use Notion only for requested project context or planning when available.
-2. Use the editable intervals to find neglected topics. Check relevant goals, dependencies, metrics and user-reported progress where available. Do not require a separate log.
+1. Read [learner-profile](../learner-profile/SKILL.md) for goals, motivation, communication and exclusions. These personal priorities come only from the profile. Use activity as evidence of progress. For knowledge and recall, use Obsidian theory, corrected errors, review dates and help levels via `obsidian-learning`. Use Notion only for requested project context or planning when available.
+2. Use the editable intervals to find neglected topics among the active profile outcomes. Check relevant project constraints, dependencies, metrics and user-reported progress where available. Do not require a separate log.
 3. Separate measured facts, user-reported facts, estimates, assumptions, and missing data.
 4. Identify bottlenecks such as stalled learning, overload, neglected competencies, repeated blockers, weak feedback loops, and poor alignment between work and target skills.
 5. Evaluate whether the learning strategy, task mix, execution modes, metrics, and learning Skills support the user's goals.
@@ -31,7 +31,7 @@ For a weekly retrospective and next-week plan use `weekly-learning-review`. Keep
 
 - Recommend changes; do not implement them without explicit user approval.
 - After approval, make only the agreed changes and verify them.
-- Prefer the smallest effective improvement. Do not add process, fields, or metrics without a clear use.
+- Use the profile to filter suggested learning tasks and prerequisites. Prefer the smallest effective improvement. Do not add process, fields, or metrics without a clear use.
 - Never change task statuses, actual progress, or historical metrics.
 
 ## Boundaries

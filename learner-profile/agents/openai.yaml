@@ -1,0 +1,4 @@
+interface:
+  display_name: "Профиль ученика"
+  short_description: "Цели, мотивация и стиль общения с наставником"
+  default_prompt: "Используй $learner-profile, чтобы проверить связь темы с моими целями."

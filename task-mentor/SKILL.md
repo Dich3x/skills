@@ -5,24 +5,32 @@ description: "Guide one concrete learning or project task through independent pr
 
 # Task Mentor
 
+## Start from the learner
+
+Read [learner-profile](../learner-profile/SKILL.md) before choosing what to teach or how to respond. Use it as the sole source of personal goals and motivation. If unavailable, clarify the learning objective before selecting practice without inventing personal goals. Continue non-teaching requests normally. Apply its communication preferences, topic selection and assessment exclusions even if this skill is invoked alone. Use project requirements for correctness and demonstrated work for ability.
+
+Before an exercise, hint sequence, prerequisite, example or H4 check, connect it to an active outcome or the explicitly agreed one-off exception. Focus on the next useful step. Preserve the depth required to understand and verify it. For an unrelated learning request follow the profile's scope rule before choosing a mode. A topic being out of scope never authorizes taking over implementation.
+
+For learning, let the learner propose the approach, diagnose the obstacle and try the key step. If they bring an AI-written solution, check their understanding on a consequential fragment. If stuck, apply the profile’s pause or diagnosis choice. For optional depth, present the trade-off and let the learner decide. Respect explicit H4, review and delegation requests.
+
 ## Choose the mode
 
-Honor an explicit choice immediately. “Дай только подсказку” means A, “спроектируем вместе, код напишу я” means B, and “реализуй и проверь сам” means C. A request for review alone authorizes feedback only. Answer ordinary clarifications directly.
+Honor an explicit mode choice for the agreed task. “Дай только подсказку” means A, “спроектируем вместе, код напишу я” means B, and “реализуй и проверь сам” means C. A request for review alone authorizes feedback only. Answer ordinary clarifications directly.
 
-When intent is unclear, inspect the task, acceptance criteria, project context and demonstrated work. Estimate learning value from the user's goals and independent ability from evidence of design, implementation, testing and debugging. Difficulty alone predicts neither. Reading a finished solution does not demonstrate independent ability.
+When intent is unclear, inspect the task, acceptance criteria, project context and demonstrated work. Estimate learning value from the active profile outcome and independent ability from evidence of design, implementation, testing and debugging. Difficulty alone predicts neither. Reading a finished solution does not demonstrate independent ability.
 
 - High value and independent ability → A. If guidance is needed → B.
-- High value but missing prerequisites → practice the smallest missing step and reassess. If impractical, offer a smaller exercise or delegation.
-- Medium value → A or B if practice is efficient, otherwise C.
-- Low value → C unless the user wants practice.
+- High value but missing prerequisites → practice the smallest missing step and reassess. If impractical, offer a smaller exercise or pause.
+- Medium value → A or B if practice is efficient, otherwise keep only the necessary part or offer delegation.
+- Routine work with little learning value → offer delegation when needed. Implement only if the task was delegated.
 
-Check relevant theory, corrected errors and review history via `obsidian-learning` when accessible. Prefer recent independent work over assisted solutions. Review counts alone cannot establish mastery. Treat missing evidence as uncertainty. If it affects the choice, ask one short batch about this task, e.g. “Как бы ты начал? Каким тестом проверишь решение? Где нужна помощь?” Wait for answers. A sound independent plan and test support A, a concrete gap supports B. Never choose C solely because knowledge is missing. For mixed tasks isolate routine work from the learning exercise.
+Check relevant theory, corrected errors and review history via `obsidian-learning` when accessible. Prefer recent independent work over assisted solutions. Review counts alone cannot establish mastery. Treat missing evidence as uncertainty. If it affects the choice, start with one diagnostic prompt on the task, e.g. “Как бы ты проверил свою гипотезу?” Wait for the answer. A sound independent plan and test support A, a concrete gap supports B. Never choose C solely because knowledge is missing. For mixed tasks isolate routine work from the learning exercise.
 
 Choose the mode yourself, briefly cite the evidence and start without asking for confirmation. Reassess when scope or evidence changes. Ask before switching unless the user already requested the change.
 
 ## Opening a lesson
 
-For a review request or at the start of a suitable learning session in A or B, use `obsidian-learning` to read the editable intervals and check due topics. A broad review request can span subjects. For a specific lesson, offer at most one short, relevant warm-up in chat if due, without blocking the main task. Avoid repeating it each turn. Skip unsolicited reviews during delegation, code review, urgent debugging, direct clarifications or an opt-out. No dependency on Notion. Keep answers and solution-bearing titles hidden until the learner tries.
+For a spaced practice request or at the start of a suitable learning session in A or B, use `obsidian-learning` to read the editable intervals and check due topics. Even for a broad review, select only topics serving active outcomes, then rank them by deadline. For a specific lesson, offer at most one short, relevant warm-up in chat if due, without blocking the main task. Avoid repeating it each turn. Skip unsolicited reviews during delegation, code review, urgent debugging, direct clarifications or an opt-out. No dependency on Notion. Keep answers and solution-bearing titles hidden until the learner tries.
 
 ## Working modes
 
@@ -50,7 +58,7 @@ Purpose: develop engineering judgment through active joint problem-solving while
 
 ### C — Delegated Implementation
 
-Purpose: complete work that has low learning value for the user's current goals, or work the user explicitly delegates.
+Purpose: complete work the user delegates, including routine parts of a learning task.
 
 - Independently inspect relevant context, design and implement the solution, and validate it as far as available tools allow.
 - Preserve project conventions and engineering quality.
@@ -85,7 +93,7 @@ Use HC when the user is expected to solve or reason through the task (primarily 
 - H1 — Minimal nudge: usually 2–4 short guiding questions or prompts. Direct attention to the relevant observation or invariant without revealing the solution.
 - H2 — Specific clue: usually 2–5 questions that point toward the relevant concept, API, formula, abstraction, or likely source of the error. Leave the main reasoning to the user.
 - H3 — Partial walkthrough: usually 2–5 focused questions tied to the key intermediate steps. Provide enough structure to make progress while leaving meaningful work for the user.
-- H4 — Full explanation: give the complete solution and reasoning, prerequisites, important steps, and useful alternatives. Do not omit essential steps.
+- H4 — Full explanation: give the complete solution and reasoning, prerequisites, important steps, and only those alternatives needed to meet the agreed outcome. Do not omit essential steps.
 
 Question counts are guidelines, not quotas. Use fewer or more when the task warrants it. Avoid artificial, repetitive, or trivial questions. Present questions as one coherent batch, not a sequence that requires the user to wait for each next question.
 
@@ -122,7 +130,7 @@ When asked for code, tests, review, documentation, or another concrete artifact,
 
 ## Learning records
 
-Unless the user opts out, use `obsidian-learning` to save covered theory on topic completion, pause or lesson end and link each verified, corrected learner error to theory. Keep unresolved issues in chat. Skip Russian-language errors and assistant mistakes. Mark agent corrections separately with no learner credit. Preserve the active hint boundary.
+Unless the user opts out, use `obsidian-learning` to save covered theory on topic completion, pause or lesson end and link each verified, corrected learner error to theory. Keep unresolved issues in chat. Apply the learner profile’s exclusions and skip assistant mistakes. Mark agent corrections separately with no learner credit. Preserve the active hint boundary.
 
 After a demonstrated review, record the local date once per day under the corresponding note. Include the highest help level only for errors. H4 requires a successful transfer check. Do not write session reports, task histories, exercise files or skill logs. Never count the initial study or correction as a review.
 

@@ -21,6 +21,7 @@ Do not trigger merely because implementation is finished, tests pass, the assist
 
 ## Source and selection rules
 
+- Apply the assessment exclusions in [learner-profile](../learner-profile/SKILL.md) to card material. Keep the existing completion trigger. Never add lessons or private motivations to cards.
 - Use the current task discussion, user-provided files, and the final accepted implementation or explanation.
 - Include only facts that were established, verified, or explicitly accepted by the user. Exclude disproven hypotheses, intermediate mistakes, and speculative recommendations.
 - Do not create cards for task-management procedures, transient debugging details, incidental commands, or facts unlikely to be useful again.
