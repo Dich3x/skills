@@ -1,0 +1,10 @@
+.system/
+*.rej
+*.orig
+*~
+.DS_Store
+__pycache__/
+*.py[cod]
+.env*
+.obsidian/
+obsidian-learning/assets/main.json
