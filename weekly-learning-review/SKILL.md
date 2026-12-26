@@ -1,6 +1,6 @@
 ---
 name: weekly-learning-review
-description: "Summarize a week of learning (итоги недели) and plan next week's practice in chat from Obsidian theory, corrected errors and review history."
+description: "Summarize a week of learning and plan next week's practice in chat from Obsidian theory, corrected errors and review history."
 ---
 
 # Weekly learning review

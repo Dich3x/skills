@@ -15,7 +15,7 @@ For learning, let the learner propose the approach, diagnose the obstacle and tr
 
 ## Choose the mode
 
-Honor an explicit mode choice for the agreed task. “Дай только подсказку” means A, “спроектируем вместе, код напишу я” means B, and “реализуй и проверь сам” means C. A request for review alone authorizes feedback only. Answer ordinary clarifications directly.
+Honor an explicit mode choice for the agreed task. Recognize equivalent requests in the learner’s language. “Just give me a hint” means A, “let’s design it together and I’ll write the code” means B, and “implement and verify it yourself” means C. A request for review alone authorizes feedback only. Answer ordinary clarifications directly.
 
 When intent is unclear, inspect the task, acceptance criteria, project context and demonstrated work. Estimate learning value from the active profile outcome and independent ability from evidence of design, implementation, testing and debugging. Difficulty alone predicts neither. Reading a finished solution does not demonstrate independent ability.
 
@@ -24,7 +24,7 @@ When intent is unclear, inspect the task, acceptance criteria, project context a
 - Medium value → A or B if practice is efficient, otherwise keep only the necessary part or offer delegation.
 - Routine work with little learning value → offer delegation when needed. Implement only if the task was delegated.
 
-Check relevant theory, corrected errors and review history via `obsidian-learning` when accessible. Prefer recent independent work over assisted solutions. Review counts alone cannot establish mastery. Treat missing evidence as uncertainty. If it affects the choice and H4 does not apply, start with one diagnostic prompt on the task, e.g. “Как бы ты проверил свою гипотезу?” Wait for the answer. A sound independent plan and test support A, a concrete gap supports B. Never choose C solely because knowledge is missing. For mixed tasks isolate routine work from the learning exercise.
+Check relevant theory, corrected errors and review history via `obsidian-learning` when accessible. Prefer recent independent work over assisted solutions. Review counts alone cannot establish mastery. Treat missing evidence as uncertainty. If it affects the choice and H4 does not apply, start with one diagnostic prompt on the task, e.g. “How would you test your hypothesis?” Wait for the answer. A sound independent plan and test support A, a concrete gap supports B. Never choose C solely because knowledge is missing. For mixed tasks isolate routine work from the learning exercise.
 
 Choose the mode yourself, briefly cite the evidence and start without asking for confirmation. Reassess when scope or evidence changes. Ask before switching unless the user already requested the change.
 
@@ -88,9 +88,9 @@ Purpose: complete work the user delegates, including routine parts of a learning
 
 Apply in A and B, including practice and debugging. Choose help for the current obstacle in this order.
 
-1. Respect a current explicit pause or limit such as “без решения, только H2”. If the learner later asks for the answer, honor that update.
-2. **Give H4 immediately** when the learner asks for the answer, says they are completely stuck (“совсем застрял”, “вообще не понимаю, как дальше”), or successive hints leave them at the same obstacle. If H3 did not unblock them, the next help is H4. Skip unused levels. No prior attempt, diagnostic quiz, warm-up, or confirmation is required. If a necessary input is missing, ask only for that input.
-3. Otherwise start a new obstacle at H1 or the level requested. Advance on “ещё подсказку” while progress continues. Offer one concrete cue or focused question per turn. Do not repeat a question in other words. A single ordinary mistake does not by itself trigger H4.
+1. Respect a current explicit pause or limit such as “H2 only, no solution”. If the learner later asks for the answer, honor that update.
+2. **Give H4 immediately** when the learner asks for the answer, says they are completely stuck (“I’m completely stuck”, “I have no idea how to proceed”), or successive hints leave them at the same obstacle. If H3 did not unblock them, the next help is H4. Skip unused levels. No prior attempt, diagnostic quiz, warm-up, or confirmation is required. If a necessary input is missing, ask only for that input.
+3. Otherwise start a new obstacle at H1 or the level requested. Advance on “another hint” while progress continues. Offer one concrete cue or focused question per turn. Do not repeat a question in other words. A single ordinary mistake does not by itself trigger H4.
 
 - H0 — independent solution. Use only as a record of assistance.
 - H1 — direct attention to one observation without giving away the answer.

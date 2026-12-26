@@ -1,33 +1,33 @@
 # Skills
 
-Восемь личных скиллов Codex для обучения и работы над проектами. В репозитории хранятся инструкции, шаблоны и скрипты. Учебные записи остаются в локальном хранилище Obsidian.
+Eight personal Codex skills for learning and managing projects. This repository contains the English instructions, templates and scripts. Study notes and Russian translations of the instructions live in the local Obsidian vault.
 
-| Скилл | Для чего нужен |
+| Skill | Purpose |
 |---|---|
-| [learner-profile](learner-profile/SKILL.md) | Уточнить цели, мотивацию и стиль общения. Проверить, нужна ли тема для ближайшего результата |
-| [task-mentor](task-mentor/SKILL.md) | Решить задачу самостоятельно с подсказками, вместе с наставником или делегировать её. Получить ревью |
-| [obsidian-learning](obsidian-learning/SKILL.md) | Сохранить теорию и исправленные ошибки, подобрать повторение по сроку |
-| [programming-cards](programming-cards/SKILL.md) | После подтверждения завершения задачи сохранить карточки по языкам и пакетам |
-| [weekly-learning-review](weekly-learning-review/SKILL.md) | Подвести итоги недели и выбрать приоритеты следующей |
-| [learning-system-manager](learning-system-manager/SKILL.md) | Оценить нагрузку, способы проверки и долгосрочный план |
-| [project-manager](project-manager/SKILL.md) | Вести задачи одного проекта в Notion |
-| [workspace-manager](workspace-manager/SKILL.md) | Проверять устройство рабочего пространства Notion и контекст проектов |
+| [learner-profile](learner-profile/SKILL.md) | Set goals, motivation and communication preferences. Decide whether a topic helps with the next learning outcome. |
+| [task-mentor](task-mentor/SKILL.md) | Work through a task independently with hints, collaborate, delegate implementation or request a review. |
+| [obsidian-learning](obsidian-learning/SKILL.md) | Record theory and corrected errors, then select relevant practice when a review is due. |
+| [programming-cards](programming-cards/SKILL.md) | Save programming cards by language and package after the learner confirms completion. |
+| [weekly-learning-review](weekly-learning-review/SKILL.md) | Reflect on the week and plan next week's practice in chat. |
+| [learning-system-manager](learning-system-manager/SKILL.md) | Assess workload, methods of checking understanding and long-term learning strategy. |
+| [project-manager](project-manager/SKILL.md) | Manage the backlog of one Notion project. |
+| [workspace-manager](workspace-manager/SKILL.md) | Check the structure of a Notion workspace and maintain project context. |
 
-## Начало работы
+## Getting started
 
-Помести нужные папки с `SKILL.md` в `~/.codex/skills/`, сохраняя их содержимое и остальные установленные скиллы. Для учебного цикла нужны `learner-profile`, `task-mentor` и `obsidian-learning`. Для карточек добавь `programming-cards`.
+Place the skill directories you need in `~/.codex/skills/`. Preserve their contents and any other installed skills. For mentoring, install `learner-profile`, `task-mentor` and `obsidian-learning`. Add `programming-cards` for programming flashcards.
 
-Цели, мотивация, стиль обратной связи и границы обучения собраны в [профиле ученика](learner-profile/SKILL.md). При адаптации под себя замени личные разделы. Помни о публичности репозитория.
+The [learner profile](learner-profile/SKILL.md) defines goals, motivation, feedback preferences and scope. If you reuse these skills, adapt the personal sections to your own needs. Remember that this repository is public.
 
-> $learner-profile Объясни, пригодится ли мне эта тема сейчас. Покажи, как проверить результат.
+> $learner-profile Explain whether this topic will help me now and how I can verify the result.
 
-> $task-mentor Дай одну задачу на повторение по Python. Дождись моей попытки, потом проверь и при необходимости начни с H1.
+> $task-mentor Give me one Python review exercise. Wait for my attempt, check it and start with H1 if I need a hint.
 
-Задания появляются в чате. Наставник проверяет связь темы с целью, затем учитывает даты повторений и уровни помощи. Скрипт показывает все подходящие по сроку записи. Смысловую связь с целью проверяет наставник. Для обучения доступ к Notion не требуется.
+Exercises appear in chat. The review script lists notes by due date. The mentor checks relevance to the learner's goals before prioritizing the eligible topics by deadline and assistance level. Learning works without access to Notion.
 
-## Хранилище и интервалы
+## Vault and review intervals
 
-Для существующего хранилища укажи его корень вместо `~/Obsidian/Main`. Скрипты используют Python 3.10+ и стандартную библиотеку. Инициализация добавляет только отсутствующие файлы. Существующие заметки нужно привести к формату [теории](obsidian-learning/assets/theory.md) и [ошибки](obsidian-learning/assets/error.md) отдельно.
+Replace `~/Obsidian/Main` with the root of your existing vault. The scripts use Python 3.10+ and the standard library. Setup adds missing files only. Adapt existing notes separately to the [theory](obsidian-learning/assets/theory.md) and [error](obsidian-learning/assets/error.md) templates.
 
 ```bash
 python3 obsidian-learning/scripts/setup.py ~/Obsidian/Main
@@ -35,12 +35,12 @@ python3 obsidian-learning/scripts/review.py --vault ~/Obsidian/Main --topic pand
 python3 obsidian-learning/scripts/review.py --vault ~/Obsidian/Main --all
 ```
 
-Интервалы меняются в `Knowledge/Правила повторений.md` внутри хранилища. [Образец правил](obsidian-learning/assets/rules.md) описывает формат истории. Для отображения `Knowledge/Повторения.md` используется Dataview с обычными запросами. Скрипт читает Markdown напрямую.
+Edit intervals in the vault's review rules note under `Knowledge/`. The [rules template](obsidian-learning/assets/rules.md) describes the history format. The templates and review labels use Russian to match the vault. The [review table](obsidian-learning/assets/table.md) uses standard Dataview queries. The script reads Markdown directly.
 
-## Проверка
+## Tests
 
 ```bash
 python3 -m unittest discover -s obsidian-learning/scripts
 ```
 
-Перед публикацией проверяй список файлов и изменения в Git. Изменения локальных скиллов становятся видны на GitHub после коммита и отправки.
+Review the file list and Git diff before publishing. Local changes appear on GitHub after you commit and push them.
