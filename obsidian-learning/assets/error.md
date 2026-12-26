@@ -1,6 +1,7 @@
 ---
 type: learning-error
 date: {{date:YYYY-MM-DD}}
+summary: "{{summary}}"
 help: {{level}}
 ---
 # {{title}}

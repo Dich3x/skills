@@ -9,7 +9,7 @@ description: "Plan and maintain the backlog of one Notion project. Choose the ne
 
 Manage one project end to end: keep its goals, plan, tasks, dependencies, and documentation coherent and current. For a next-task request, return the first actionable task, why it is ready and its acceptance criteria. Leave the backlog unchanged.
 
-When choosing or proposing learning tasks, read [learner-profile](../learner-profile/SKILL.md). Keep only learning steps needed for an active personal outcome. For a learning recommendation, select the first ready eligible task. If none qualifies, say so. Project requirements still govern delivery work. Do not drop dependencies, edit goals, or reorder the backlog just because a task has low learning value. Keep personal motives out of project records.
+When choosing or proposing learning tasks, read [learner-profile](../learner-profile/SKILL.md). Keep only learning steps needed for an active personal outcome. For learning recommendations, consult the relevant folder map via [obsidian-learning](../obsidian-learning/SKILL.md) when available. Use topic coverage and verified attempts to judge fit. Cite the map only in chat. Keep local knowledge and links out of project records. For a learning recommendation, select the first ready eligible task. If none qualifies, say so. Project requirements still govern delivery work. Do not drop dependencies, edit goals, or reorder the backlog just because a task has low learning value. Keep personal motives out of project records.
 
 ## Workflow
 

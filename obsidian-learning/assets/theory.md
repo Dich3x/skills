@@ -1,6 +1,7 @@
 ---
 type: learning-theory
 date: {{date:YYYY-MM-DD}}
+summary: "{{summary}}"
 ---
 # {{title}}
 

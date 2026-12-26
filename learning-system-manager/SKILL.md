@@ -13,7 +13,7 @@ For a weekly retrospective and next-week plan use `weekly-learning-review`. Keep
 
 ## Workflow
 
-1. Read [learner-profile](../learner-profile/SKILL.md) for goals, motivation, communication and exclusions. These personal priorities come only from the profile. Use activity as evidence of progress. For knowledge and recall, use Obsidian theory, corrected errors, review dates and help levels via `obsidian-learning`. Use Notion only for requested project context or planning when available.
+1. Read [learner-profile](../learner-profile/SKILL.md) for goals, motivation, communication and exclusions. These personal priorities come only from the profile. Use activity as evidence of progress. To plan the next stage, start with the supplied or most relevant folder maps via [obsidian-learning](../obsidian-learning/SKILL.md). Cite the maps in chat. Use summaries, linked errors and help levels to distinguish coverage from demonstrated work. Avoid broad diagnostics and full note scans for planning. Consult original records for period metrics or specific uncertainties. Use Notion only for requested project context or planning when available.
 2. Use the editable intervals to find neglected topics among the active profile outcomes. Check relevant project constraints, dependencies, metrics and user-reported progress where available. Do not require a separate log.
 3. Separate measured facts, user-reported facts, estimates, assumptions, and missing data.
 4. Identify bottlenecks such as stalled learning, overload, neglected competencies, repeated blockers, weak feedback loops, and poor alignment between work and target skills.

@@ -6,7 +6,7 @@ Eight personal Codex skills for learning and managing projects. This repository 
 |---|---|
 | [learner-profile](learner-profile/SKILL.md) | Set goals, motivation and communication preferences. Decide whether a topic helps with the next learning outcome. |
 | [task-mentor](task-mentor/SKILL.md) | Work through a task independently with hints, collaborate, delegate implementation or request a review. |
-| [obsidian-learning](obsidian-learning/SKILL.md) | Record theory and corrected errors, then select relevant practice when a review is due. |
+| [obsidian-learning](obsidian-learning/SKILL.md) | Record theory and corrected errors, maintain linked topic maps and select relevant practice when due. |
 | [programming-cards](programming-cards/SKILL.md) | Save programming cards by language and package after the learner confirms completion. |
 | [weekly-learning-review](weekly-learning-review/SKILL.md) | Reflect on the week and plan next week's practice in chat. |
 | [learning-system-manager](learning-system-manager/SKILL.md) | Assess workload, methods of checking understanding and long-term learning strategy. |
@@ -36,6 +36,19 @@ python3 obsidian-learning/scripts/review.py --vault ~/Obsidian/Main --all
 ```
 
 Edit intervals in the vault's review rules note under `Knowledge/`. The [rules template](obsidian-learning/assets/rules.md) describes the history format. The templates and review labels use Russian to match the vault. The [review table](obsidian-learning/assets/table.md) uses standard Dataview queries. The script reads Markdown directly.
+
+## Topic maps
+
+Each folder under `Knowledge/Theory` and `Knowledge/Errors`, including both roots, has a linked map. Open the two root maps from the [knowledge index](obsidian-learning/assets/index.md). To plan a lesson, point the mentor at a subject or package map. It summarizes coverage, related errors and review evidence. A note alone cannot establish mastery.
+
+> $task-mentor Use the pandas map to suggest one next step toward my ML goal. Link the map and explain the choice.
+
+The skill refreshes maps after editing study notes or history. After manual edits, keep the one-line `summary` property current and run the first command below. The second checks for stale maps without writing. Keep personal additions outside the generated markers. Map files use ordinary Obsidian links and need no plugin.
+
+```bash
+python3 obsidian-learning/scripts/maps.py --vault ~/Obsidian/Main --write
+python3 obsidian-learning/scripts/maps.py --vault ~/Obsidian/Main
+```
 
 ## Tests
 

@@ -1,6 +1,6 @@
 ---
 name: obsidian-learning
-description: "Maintain linked theory and corrected errors in Obsidian. Use for study notes, review history, or generating spaced retrieval exercises in chat."
+description: "Maintain linked theory and corrected errors in Obsidian. Use for study notes, folder topic maps, planning the next learning step, review history and spaced retrieval exercises in chat."
 ---
 
 # Obsidian learning
@@ -9,6 +9,12 @@ Use the active vault (default `~/Obsidian/Main`, verify `.obsidian`). Work in Ru
 
 Before evaluating errors, choosing exercises or giving feedback, read [learner-profile](../learner-profile/SKILL.md) and follow its communication, exclusion and scope rules even on direct invocation. Keep private profile data out of notes and cards.
 
+## Folder maps
+
+For the next learning step, start with the supplied map or the most specific relevant folder map in `Knowledge/Theory` or `Knowledge/Errors`. The two root links are in the [knowledge index](assets/index.md). Each folder uses the filename `MAP_FILE` from [review.py](scripts/review.py). Follow a child or the parallel branch only if needed. Use summaries and linked corrections to identify covered material, then distinguish verified recall, level of help and unknowns. A missing note does not prove a gap. Prefer demonstrated work. In chat, link the map that informed the recommendation and explain how the next step serves the active goal. Keep plans out of the vault.
+
+Avoid reading every note, rebuilding maps or quizzing the learner just to inventory topics. Open a source note for a decisive detail, conflicting evidence, exact history or the selected exercise. If a map is missing or visibly stale, report the limitation and use targeted evidence. Refresh on request or with the next authorized edit. Scheduling and dated audits still use the original records.
+
 ## Capture
 
 - Search by topic, synonyms, examples and cause before writing. Group both trees as `Knowledge/{Theory,Errors}/<subject>/<package or branch>/<topic>/`. Reuse existing names. For Python use canonical imports such as `pandas` and `matplotlib`, and the vault’s existing fundamentals folder for core language features. Split large topics by principle where separate recall is useful. Use one descriptive filename per concept or distinct error.
@@ -16,7 +22,19 @@ Before evaluating errors, choosing exercises or giving feedback, read [learner-p
 - An error needs both a concrete learner mistake and a verified correction. Apply the learner profile’s exclusions first, including during automatic capture. Include substantive slips and recurrences that remain. Never attribute assistant mistakes, speculation, missing evidence or unresolved problems to the learner. Keep open issues in chat.
 - Find or create the correct theory first. Use [error.md](assets/error.md) to link it with an existing vault-relative wikilink, describe the mistake, correction and check briefly. Theory can stand alone. For a learner error fixed by an agent, use the exact Russian agent label defined in the vault’s review rules and award no review credit. Do not equate delegation with H4.
 - Replace template fields. Set `date` to the actual local date of initial study or correction (YYYY-MM-DD), leaving it blank for unknown legacy dates. For errors only, set `help` to the highest actual support on that first correction (H0–H4 or the localized agent or unknown value from the review rules). Preserve existing dates, IDs and history when editing. Keep the final heading even when empty.
+- Set or refresh `summary` on each new or revised topic or error. Write one short plain Russian sentence about the specific concept, distinction or corrected cause. Avoid links, embedded double quotes, task context, progress claims and inferred ability. Reuse an accurate summary on a history-only edit.
 - No separate logs, skill records, stored exercises or review tasks. Keep cards separate. After explicit programming task completion apply `programming-cards` once if eligible and not already handled.
+
+## Refresh after changes
+
+After each batch of additions, edits, moves, removals or recorded reviews, run both commands from this skill directory against the active vault. Fix affected theory links first. Respect read-only requests.
+
+```bash
+python3 scripts/maps.py --vault ~/Obsidian/Main --write
+python3 scripts/maps.py --vault ~/Obsidian/Main
+```
+
+[maps.py](scripts/maps.py) refreshes changed maps in both trees, including ancestors and reverse error links. Check mode writes nothing and exits 0 when current, 1 for pending changes or 2 on error. Report any failed refresh. Never overwrite an occupied filename or repair damaged markers blindly. Preserve manual text outside the generated block. Maps are navigation only. Never count them as notes, theory targets or reviews. Older notes without summaries appear by title.
 
 ## Select and teach
 
@@ -32,4 +50,4 @@ Under the final review history heading, copied exactly from the note template, a
 
 Re-read before and after edits. Check links and dates with `python3 scripts/review.py --vault ~/Obsidian/Main --all` using the same active vault. Report actual changes succinctly. If read-only, supply the exact intended edit and path. Never infer mastery, change statuses or create a substitute vault.
 
-For an explicitly requested initialization run [setup.py](scripts/setup.py) with the existing vault path. It installs missing templates, rules and a [Dataview table](assets/table.md) without replacing existing files. The scheduler works without the plugin.
+For an explicitly requested initialization run [setup.py](scripts/setup.py) with the existing vault path. It installs missing maps, templates, rules and a [Dataview table](assets/table.md) without replacing existing files. The scheduler works without the plugin.

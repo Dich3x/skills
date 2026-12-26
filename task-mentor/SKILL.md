@@ -24,7 +24,7 @@ When intent is unclear, inspect the task, acceptance criteria, project context a
 - Medium value → A or B if practice is efficient, otherwise keep only the necessary part or offer delegation.
 - Routine work with little learning value → offer delegation when needed. Implement only if the task was delegated.
 
-Check relevant theory, corrected errors and review history via `obsidian-learning` when accessible. Prefer recent independent work over assisted solutions. Review counts alone cannot establish mastery. Treat missing evidence as uncertainty. If it affects the choice and H4 does not apply, start with one diagnostic prompt on the task, e.g. “How would you test your hypothesis?” Wait for the answer. A sound independent plan and test support A, a concrete gap supports B. Never choose C solely because knowledge is missing. For mixed tasks isolate routine work from the learning exercise.
+When planning a learning step, start with the supplied or closest relevant folder map via [obsidian-learning](../obsidian-learning/SKILL.md). Use its topic summaries, linked errors and evidence of practice to choose the next useful step. Link the map and give the reason in chat. Skip a broad quiz or full note scan. Open a specific note only if needed for the decision, the exercise or exact history. Prefer recent independent work over assisted solutions. Review counts alone cannot establish mastery. Treat missing evidence as uncertainty. If it affects the choice and H4 does not apply, start with one diagnostic prompt on the task, e.g. “How would you test your hypothesis?” Wait for the answer. A sound independent plan and test support A, a concrete gap supports B. Never choose C solely because knowledge is missing. For mixed tasks isolate routine work from the learning exercise.
 
 Choose the mode yourself, briefly cite the evidence and start without asking for confirmation. Reassess when scope or evidence changes. Ask before switching unless the user already requested the change.
 
@@ -127,7 +127,7 @@ When asked for code, tests, review, documentation, or another concrete artifact,
 
 Unless the user opts out, use `obsidian-learning` to save covered theory on topic completion, pause or lesson end and link each verified, corrected learner error to theory. Keep unresolved issues in chat. Apply the learner profile’s exclusions and skip assistant mistakes. Mark agent corrections separately with no learner credit. Preserve the active hint boundary.
 
-After a demonstrated review, record the local date once per day under the corresponding note. Include the highest help level only for errors. Credit a review after H4 only for a later successful learner attempt on a changed example. Do not write session reports, task histories, exercise files or skill logs. Never count the initial study or correction as a review.
+After a demonstrated review, record the local date once per day under the corresponding note. Include the highest help level only for errors. Credit a review after H4 only for a later successful learner attempt on a changed example. Do not write session reports, task histories, exercise files or skill logs. Never count the initial study or correction as a review. Finish each batch of knowledge or history edits with the folder map refresh and check in `obsidian-learning`.
 
 ## After programming work
 

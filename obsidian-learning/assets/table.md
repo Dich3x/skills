@@ -13,6 +13,7 @@ TABLE WITHOUT ID file.link AS "Тема",
  choice(type = "learning-error", default(level, default(help, "—")), "—") AS "Помощь",
  choice(type = "learning-error" AND fixed, (date(today) - default(fixed, date(today))).days, "—") AS "Ошибка, дней назад"
 FROM "Knowledge/Theory" OR "Knowledge/Errors"
+WHERE type = "learning-theory" OR type = "learning-error"
 FLATTEN list(filter(file.lists, (s) => meta(s.section).subpath = "История повторений")) AS entries
 FLATTEN list(filter(entries, (s) => !contains(s.text, "агент"))) AS credit
 FLATTEN list(unique(sort(nonnull(map(credit, (s) => date(split(s.text, " ")[0])))))) AS hist

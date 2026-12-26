@@ -7,6 +7,7 @@ from datetime import date, timedelta
 from pathlib import Path
 
 RULES = "Knowledge/Правила повторений.md"
+MAP_FILE = "_Карта тем.md"
 HEADING = "## История повторений"
 TYPES = {"Theory": "learning-theory", "Errors": "learning-error"}
 
@@ -44,6 +45,8 @@ class Review:
     last: date | None
     help: str
     fixed: date | None
+    summary: str = ""
+    theories: tuple[str, ...] = ()
 
 
 def day(raw: str) -> date:
@@ -80,6 +83,7 @@ def assess(path: str, text: str, rules: Schedule, theories: set[str], today: dat
     content, marker, history = (body.rstrip() + "\n").rpartition("\n" + HEADING + "\n")
     if not marker:
         raise ValueError(f"Нет раздела «{HEADING}»")
+    links = []
     if error:
         links = re.findall(r"\[\[(Knowledge/Theory/[^\]|#\n]+)(?:[#|][^\]\n]*)?\]\]", content)
         if not links or any(link.removesuffix(".md") not in theories for link in links):
@@ -117,7 +121,9 @@ def assess(path: str, text: str, rules: Schedule, theories: set[str], today: dat
     intervals = rules.intervals[folder]
     delay = intervals[min(step, len(intervals) - 1)]
     due = anchor + timedelta(days=delay) if anchor else None
-    return Review(path, due, count, last, level, fixed)
+    summary = scalar("summary") if re.search("^summary:", header, re.M) else ""
+    linked = tuple(dict.fromkeys(link.removesuffix(".md") + ".md" for link in links))
+    return Review(path, due, count, last, level, fixed, summary, linked)
 
 
 def scan(root: Path, today: date) -> tuple[list[Review], list[str]]:
@@ -134,7 +140,7 @@ def scan(root: Path, today: date) -> tuple[list[Review], list[str]]:
             raise ValueError(f"Проверь папку {tree}")
         for note in sorted(tree.rglob("*.md")):
             name = note.relative_to(root)
-            if any(part.startswith(".") for part in name.parts):
+            if note.name == MAP_FILE or any(part.startswith(".") for part in name.parts):
                 continue
             if note.resolve() != note or not note.is_file():
                 issues.append(f"{name} — недопустимый путь")

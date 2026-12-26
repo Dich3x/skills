@@ -2,6 +2,8 @@
 import argparse
 from pathlib import Path
 
+from maps import update
+
 ASSETS = Path(__file__).resolve().parents[1] / "assets"
 FILES = {
     "Knowledge/База знаний.md": "index.md",
@@ -37,6 +39,9 @@ def install(root: Path) -> None:
             continue
         if path.read_bytes() != content:
             raise OSError(path)
+        print("Создан", path)
+
+    for path in update(root, write=True, missing_only=True):
         print("Создан", path)
 
 
