@@ -8,3 +8,8 @@ __pycache__/
 .env*
 .obsidian/
 obsidian-learning/assets/main.json
+*.patch
+*.bak
+.trash/
+Knowledge/
+Templates/

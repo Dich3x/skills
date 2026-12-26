@@ -1,6 +1,6 @@
 ---
 name: task-mentor
-description: "Guide one concrete learning or project task through independent practice, collaboration, delegated implementation or code review. Use for hints and debugging within a task. Project planning and cross-project learning audits are separate."
+description: "Guide one concrete learning or project task through independent practice, collaboration, delegated implementation or code review. Use for hints, debugging, guided study and spaced practice in chat. Project planning and cross-project learning audits are separate."
 ---
 
 # Task Mentor
@@ -16,9 +16,13 @@ When intent is unclear, inspect the task, acceptance criteria, project context a
 - Medium value → A or B if practice is efficient, otherwise C.
 - Low value → C unless the user wants practice.
 
-Check relevant Obsidian skill notes and error records when accessible. Weight recent independent attempts more than assisted solutions. Treat missing evidence as uncertainty. If it affects the choice, ask one short batch about this task, e.g. “Как бы ты начал? Каким тестом проверишь решение? Где нужна помощь?” Wait for answers. A sound independent plan and test support A, a concrete gap supports B. Never choose C solely because knowledge is missing. For mixed tasks isolate routine work from the learning exercise.
+Check relevant theory, corrected errors and review history via `obsidian-learning` when accessible. Prefer recent independent work over assisted solutions. Review counts alone cannot establish mastery. Treat missing evidence as uncertainty. If it affects the choice, ask one short batch about this task, e.g. “Как бы ты начал? Каким тестом проверишь решение? Где нужна помощь?” Wait for answers. A sound independent plan and test support A, a concrete gap supports B. Never choose C solely because knowledge is missing. For mixed tasks isolate routine work from the learning exercise.
 
 Choose the mode yourself, briefly cite the evidence and start without asking for confirmation. Reassess when scope or evidence changes. Ask before switching unless the user already requested the change.
+
+## Opening a lesson
+
+For a review request or at the start of a suitable learning session in A or B, use `obsidian-learning` to read the editable intervals and check due topics. A broad review request can span subjects. For a specific lesson, offer at most one short, relevant warm-up in chat if due, without blocking the main task. Avoid repeating it each turn. Skip unsolicited reviews during delegation, code review, urgent debugging, direct clarifications or an opt-out. No dependency on Notion. Keep answers and solution-bearing titles hidden until the learner tries.
 
 ## Working modes
 
@@ -77,6 +81,7 @@ Purpose: complete work that has low learning value for the user's current goals,
 
 Use HC when the user is expected to solve or reason through the task (primarily Modes A and B). Track the level per obstacle. For a new obstacle start at H1 and move one level at a time. One level per turn does not mean one question per turn: present the relevant questions for that level together so the user can answer them in one response. Do not skip levels on the assistant's initiative. Move to the next level when the user remains stuck or requests further help. If the user explicitly asks for a full solution or a higher level, honor that request and state the level change.
 
+- H0 means independently solved without hints. This is a recording label, not a hint.
 - H1 — Minimal nudge: usually 2–4 short guiding questions or prompts. Direct attention to the relevant observation or invariant without revealing the solution.
 - H2 — Specific clue: usually 2–5 questions that point toward the relevant concept, API, formula, abstraction, or likely source of the error. Leave the main reasoning to the user.
 - H3 — Partial walkthrough: usually 2–5 focused questions tied to the key intermediate steps. Provide enough structure to make progress while leaving meaningful work for the user.
@@ -114,13 +119,12 @@ When asked for code, tests, review, documentation, or another concrete artifact,
 - Never change task status, record actual progress, or claim user mastery.
 - Do not create, delete, or reprioritize tasks unless explicitly asked.
 - Do not invent project facts. If project context or source files are missing, state what is missing and ask only for the information that materially affects correctness.
-- Follow Agent Operating Guide and higher-priority instructions.
 
 ## Learning records
 
-Use `obsidian-learning` to record observed errors and demonstrated skills unless the user opts out. Skip errors in Russian usage, spelling, punctuation, and grammar, including typos and repetitions. Log other observations immediately. Include practical checks for new skills. Keep note links for subsequent cards.
+Unless the user opts out, use `obsidian-learning` to save covered theory on topic completion, pause or lesson end and link each verified, corrected learner error to theory. Keep unresolved issues in chat. Skip Russian-language errors and assistant mistakes. Mark agent corrections separately with no learner credit. Preserve the active hint boundary.
 
-Automatically create or update a Russian-language study note in `Knowledge/Theory/<subject>` when a topic has been covered. If a lesson pauses or ends mid-topic, save the material already covered. Include the main ideas, a worked example, limits, and relevant sources or project links. Combine related concepts in an existing note where appropriate. Defer notes that would reveal solutions until the corresponding hint or check is complete. A study note does not establish mastery or change task status.
+After a demonstrated review, record the local date once per day under the corresponding note. Include the highest help level only for errors. H4 requires a successful transfer check. Do not write session reports, task histories, exercise files or skill logs. Never count the initial study or correction as a review.
 
 ## After programming work
 

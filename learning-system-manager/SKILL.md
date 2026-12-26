@@ -13,8 +13,8 @@ For a weekly retrospective and next-week plan use `weekly-learning-review`. Keep
 
 ## Workflow
 
-1. Read the canonical learning-system context and relevant project contexts in Notion. Do not depend on global assistant memory for current project facts.
-2. Inspect relevant goals, learning projects, tasks, dependencies, metrics, and user-reported progress.
+1. Start with the user’s goals and current evidence. For knowledge and recall, use Obsidian theory, corrected errors, review dates and help levels via `obsidian-learning`. Use Notion only for requested project context or planning when available.
+2. Use the editable intervals to find neglected topics. Check relevant goals, dependencies, metrics and user-reported progress where available. Do not require a separate log.
 3. Separate measured facts, user-reported facts, estimates, assumptions, and missing data.
 4. Identify bottlenecks such as stalled learning, overload, neglected competencies, repeated blockers, weak feedback loops, and poor alignment between work and target skills.
 5. Evaluate whether the learning strategy, task mix, execution modes, metrics, and learning Skills support the user's goals.
@@ -39,4 +39,4 @@ For a weekly retrospective and next-week plan use `weekly-learning-review`. Keep
 - The user owns factual progress and task statuses. Do not infer missing data; state limitations when they affect the analysis.
 - Focus on learning strategy and learning-system effectiveness. Leave Notion architecture, database schema, navigation, and workspace information architecture to Workspace Manager.
 - Do not manage the implementation details of an individual project; use Project Manager for that.
-- Do not rely on global assistant memory as the factual source for project or learning progress. Use current Notion records and relevant source evidence.
+- Do not rely on global assistant memory as the factual source for project or learning progress. Use relevant source evidence. Review counts are not proof of mastery and agent fixes are not learner attempts. Return learning recommendations in chat.

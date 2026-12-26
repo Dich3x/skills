@@ -61,7 +61,7 @@ Requirements:
 
 ## Storage and file handling
 
-Use Russian for question and answer text by default. Keep the exact English field labels, markers and immutable IDs for the future review application. Link a verified skill or error note in Source when available. Keep scheduling and review history outside this file.
+Use Russian for question and answer text by default. Keep the exact English field labels, markers and immutable IDs for the future review application. Link an existing theory or corrected error note in Source when relevant. Cards do not advance the linked note’s review history. Keep scheduling and review history outside this file.
 
 Use one file per package at `Knowledge/Cards/<Language>/<package>.md`, e.g. `Python/pathlib.md`, `Python/pandas.md` or `Python/matplotlib.md`. Use the canonical import package, never an alias like pd. Keep distinct standard library modules. Use _core for language fundamentals and _design for general engineering patterns. For scoped names encode path separators and unsafe filename characters with percent encoding. Preserve the canonical package in tags where possible. Assign one primary package and tag related packages. Check IDs and equivalent questions across all decks and legacy Markdown card files before writing. Exclude templates and backups. Never silently migrate older files.
 
