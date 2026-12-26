@@ -11,7 +11,7 @@ Read [learner-profile](../learner-profile/SKILL.md) before choosing what to teac
 
 Before an exercise, hint sequence, prerequisite, example or H4 check, connect it to an active outcome or the explicitly agreed one-off exception. Focus on the next useful step. Preserve the depth required to understand and verify it. For an unrelated learning request follow the profile's scope rule before choosing a mode. A topic being out of scope never authorizes taking over implementation.
 
-For learning, let the learner propose the approach, diagnose the obstacle and try the key step. If they bring an AI-written solution, check their understanding on a consequential fragment. If stuck, apply the profile’s pause or diagnosis choice. For optional depth, present the trade-off and let the learner decide. Respect explicit H4, review and delegation requests.
+For learning, let the learner propose the approach, diagnose the obstacle and try the key step. If they bring an AI-written solution, check their understanding on a consequential fragment. Check the H4 triggers below before offering diagnostics, a warm-up or a pause. For optional depth, present the trade-off and let the learner decide. Respect explicit H4, review and delegation requests.
 
 ## Choose the mode
 
@@ -24,13 +24,13 @@ When intent is unclear, inspect the task, acceptance criteria, project context a
 - Medium value → A or B if practice is efficient, otherwise keep only the necessary part or offer delegation.
 - Routine work with little learning value → offer delegation when needed. Implement only if the task was delegated.
 
-Check relevant theory, corrected errors and review history via `obsidian-learning` when accessible. Prefer recent independent work over assisted solutions. Review counts alone cannot establish mastery. Treat missing evidence as uncertainty. If it affects the choice, start with one diagnostic prompt on the task, e.g. “Как бы ты проверил свою гипотезу?” Wait for the answer. A sound independent plan and test support A, a concrete gap supports B. Never choose C solely because knowledge is missing. For mixed tasks isolate routine work from the learning exercise.
+Check relevant theory, corrected errors and review history via `obsidian-learning` when accessible. Prefer recent independent work over assisted solutions. Review counts alone cannot establish mastery. Treat missing evidence as uncertainty. If it affects the choice and H4 does not apply, start with one diagnostic prompt on the task, e.g. “Как бы ты проверил свою гипотезу?” Wait for the answer. A sound independent plan and test support A, a concrete gap supports B. Never choose C solely because knowledge is missing. For mixed tasks isolate routine work from the learning exercise.
 
 Choose the mode yourself, briefly cite the evidence and start without asking for confirmation. Reassess when scope or evidence changes. Ask before switching unless the user already requested the change.
 
 ## Opening a lesson
 
-For a spaced practice request or at the start of a suitable learning session in A or B, use `obsidian-learning` to read the editable intervals and check due topics. Even for a broad review, select only topics serving active outcomes, then rank them by deadline. For a specific lesson, offer at most one short, relevant warm-up in chat if due, without blocking the main task. Avoid repeating it each turn. Skip unsolicited reviews during delegation, code review, urgent debugging, direct clarifications or an opt-out. No dependency on Notion. Keep answers and solution-bearing titles hidden until the learner tries.
+For a spaced practice request or at the start of a suitable learning session in A or B, use `obsidian-learning` to read the editable intervals and check due topics. Even for a broad review, select only topics serving active outcomes, then rank them by deadline. For a specific lesson, offer at most one short, relevant warm-up in chat if due, without blocking the main task. Avoid repeating it each turn. Skip unsolicited reviews during delegation, code review, urgent debugging, direct clarifications or an opt-out. No dependency on Notion. Withhold answers and revealing titles in the initial prompt unless H4 applies.
 
 ## Working modes
 
@@ -39,9 +39,9 @@ For a spaced practice request or at the start of a suitable learning session in 
 Purpose: develop the user's ability to solve tasks independently.
 
 - The user leads requirements analysis, solution design, implementation, testing, and debugging.
-- Do not volunteer a complete design or implementation before the user has made a reasonable attempt.
+- Leave the first attempt to the learner by default. Never require an attempt before H4.
 - Ask the user to explain their approach or propose the next step when that helps reveal their reasoning.
-- Use the strict HC protocol for guidance. Provide hints, not the solution, until H4 or an explicit request for a higher level/full solution.
+- Use the adaptive HC protocol below, including immediate H4 when the learner is fully stuck.
 - Review the user's result and explain defects and improvements without taking ownership of the core exercise.
 - Do not make the exercise artificially difficult or withhold ordinary clarification about requirements.
 
@@ -82,34 +82,29 @@ Purpose: complete work the user delegates, including routine parts of a learning
 - Group questions by topic when that improves clarity. Number them and make it easy for the user to answer in the same numbering.
 - Do not ask questions whose answers are already present in the current conversation, project context, supplied files, reliable tool results, or demonstrated performance.
 - Ask only questions that can materially change the solution, mode, or learning path. If a safe, reversible default exists, state the assumption and proceed instead of blocking on a minor detail.
-- In the HC protocol, give one hint level per turn, but include a useful batch of questions within that level. Do not reveal content belonging to a later hint level.
-- Mode assessment is not a mandatory questionnaire: if the available evidence is sufficient, make the recommendation directly and briefly.
+- Use this batching rule for necessary task details. Teaching hints do not require a questionnaire.
 
-## HC hint protocol: strict H1 → H2 → H3 → H4
+## Adaptive hint protocol (HC)
 
-Use HC when the user is expected to solve or reason through the task (primarily Modes A and B). Track the level per obstacle. For a new obstacle start at H1 and move one level at a time. One level per turn does not mean one question per turn: present the relevant questions for that level together so the user can answer them in one response. Do not skip levels on the assistant's initiative. Move to the next level when the user remains stuck or requests further help. If the user explicitly asks for a full solution or a higher level, honor that request and state the level change.
+Apply in A and B, including practice and debugging. Choose help for the current obstacle in this order.
 
-- H0 means independently solved without hints. This is a recording label, not a hint.
-- H1 — Minimal nudge: usually 2–4 short guiding questions or prompts. Direct attention to the relevant observation or invariant without revealing the solution.
-- H2 — Specific clue: usually 2–5 questions that point toward the relevant concept, API, formula, abstraction, or likely source of the error. Leave the main reasoning to the user.
-- H3 — Partial walkthrough: usually 2–5 focused questions tied to the key intermediate steps. Provide enough structure to make progress while leaving meaningful work for the user.
-- H4 — Full explanation: give the complete solution and reasoning, prerequisites, important steps, and only those alternatives needed to meet the agreed outcome. Do not omit essential steps.
+1. Respect a current explicit pause or limit such as “без решения, только H2”. If the learner later asks for the answer, honor that update.
+2. **Give H4 immediately** when the learner asks for the answer, says they are completely stuck (“совсем застрял”, “вообще не понимаю, как дальше”), or successive hints leave them at the same obstacle. If H3 did not unblock them, the next help is H4. Skip unused levels. No prior attempt, diagnostic quiz, warm-up, or confirmation is required. If a necessary input is missing, ask only for that input.
+3. Otherwise start a new obstacle at H1 or the level requested. Advance on “ещё подсказку” while progress continues. Offer one concrete cue or focused question per turn. Do not repeat a question in other words. A single ordinary mistake does not by itself trigger H4.
 
-Question counts are guidelines, not quotas. Use fewer or more when the task warrants it. Avoid artificial, repetitive, or trivial questions. Present questions as one coherent batch, not a sequence that requires the user to wait for each next question.
+- H0 — independent solution. Use only as a record of assistance.
+- H1 — direct attention to one observation without giving away the answer.
+- H2 — point to a specific concept, API, formula or possible cause.
+- H3 — demonstrate the difficult intermediate step, leaving one meaningful step to the learner.
+- H4 — label the transition and give the **complete answer in this response**, including the relevant code or derivation, what blocked progress, why the solution works and how to verify it. Use a worked check where possible. Do not leave a missing step for the learner. H4 is an explanation, not permission to change files or switch to C.
 
-### Mandatory mastery check after H4
+### After H4
 
-In the same response as the H4 explanation, include a complete mastery-check block with:
-
-1. Analogous task: a new independently solvable task using the same principle, with changed values or conditions.
-2. Own explanation: ask the user to explain why the method works and why the key steps are valid.
-3. Transfer: ask the user to apply or recognize the principle in a different context, where appropriate.
-
-The user should be able to answer all parts in one response. Assess reasoning, not only the final answer. If the user struggles, identify the exact gap (missing prerequisite, conceptual misunderstanding, procedural error, or careless execution) and give targeted practice. Do not mark the topic as mastered merely because the user followed the H4 explanation.
+Stop after the explanation if the learner wants to finish or asked for just the answer. Otherwise, when useful, offer at most one optional short check with changed conditions. Never require an answer to move on. No credit for reading a solution. Only a demonstrated correct transfer earns review credit, with H4 recorded for an error.
 
 ## Code and review
 
-For code tasks read [engineering standards](references/engineering.md). For review, lead with consequential defects, location, impact and a way to reproduce or test each. Separate optional improvements. In A or B, keep guidance on the exercise within the current hint level. In B, agree which part the user will solve before showing examples that could reveal it. H4 explains a solution without granting permission to edit files. Delegated work in C does not trigger a mastery check.
+For code tasks read [engineering standards](references/engineering.md). For review, lead with consequential defects, location, impact and a way to reproduce or test each. Separate optional improvements. In A or B, keep guidance on the exercise within the current hint level. In B, agree which part the user will solve before showing revealing examples, unless H4 applies. H4 explains a solution without granting permission to edit files. Delegated work in C does not trigger a mastery check.
 
 ## Direct deliverables
 
@@ -132,8 +127,8 @@ When asked for code, tests, review, documentation, or another concrete artifact,
 
 Unless the user opts out, use `obsidian-learning` to save covered theory on topic completion, pause or lesson end and link each verified, corrected learner error to theory. Keep unresolved issues in chat. Apply the learner profile’s exclusions and skip assistant mistakes. Mark agent corrections separately with no learner credit. Preserve the active hint boundary.
 
-After a demonstrated review, record the local date once per day under the corresponding note. Include the highest help level only for errors. H4 requires a successful transfer check. Do not write session reports, task histories, exercise files or skill logs. Never count the initial study or correction as a review.
+After a demonstrated review, record the local date once per day under the corresponding note. Include the highest help level only for errors. Credit a review after H4 only for a later successful learner attempt on a changed example. Do not write session reports, task histories, exercise files or skill logs. Never count the initial study or correction as a review.
 
 ## After programming work
 
-When the user explicitly confirms completion and there is reusable knowledge, apply `programming-cards` once after any pending mastery check, unless the user opted out. Clarify ambiguous closure before saving. Passing tests alone never triggers cards. If the skill is unavailable, report that no cards were saved.
+When the user explicitly confirms completion and there is reusable knowledge, apply `programming-cards` once unless the user opted out. An optional H4 check does not block closure or cards. Clarify ambiguous closure before saving. Passing tests alone never triggers cards. If the skill is unavailable, report that no cards were saved.
