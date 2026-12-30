@@ -1,0 +1,4 @@
+interface:
+  display_name: "Engineering Standards"
+  short_description: "Design, implement, and review maintainable software"
+  default_prompt: "Use $engineering-standards to implement this feature, check the module boundaries, and verify the behavior."
