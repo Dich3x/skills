@@ -1,9 +1,10 @@
 # Skills
 
-Eight personal Codex skills for learning and managing projects. This repository contains the English instructions, templates and scripts. Study notes and Russian translations of the instructions live in the local Obsidian vault.
+Nine Codex skills for software engineering, learning and project management. This repository contains the English instructions, templates and scripts. Study notes and Russian translations of the instructions live in the local Obsidian vault.
 
 | Skill | Purpose |
 |---|---|
+| [engineering-standards](engineering-standards/SKILL.md) | Design module boundaries, implement changes and review code for maintainability and correctness. |
 | [learner-profile](learner-profile/SKILL.md) | Set goals, motivation and communication preferences. Decide whether a topic helps with the next learning outcome. |
 | [task-mentor](task-mentor/SKILL.md) | Work through a task independently with hints, collaborate, delegate implementation or request a review. |
 | [obsidian-learning](obsidian-learning/SKILL.md) | Record theory and corrected errors, maintain linked topic maps and select relevant practice when due. |
@@ -13,9 +14,25 @@ Eight personal Codex skills for learning and managing projects. This repository 
 | [project-manager](project-manager/SKILL.md) | Manage the backlog of one Notion project. |
 | [workspace-manager](workspace-manager/SKILL.md) | Check the structure of a Notion workspace and maintain project context. |
 
-## Getting started
+## Engineering in any project
 
-Place the skill directories you need in `~/.codex/skills/`. Preserve their contents and any other installed skills. For mentoring, install `learner-profile`, `task-mentor` and `obsidian-learning`. Add `programming-cards` for programming flashcards.
+Use [Engineering Standards](engineering-standards/SKILL.md) on its own. Copy the whole `engineering-standards/` directory, including its [architecture](engineering-standards/references/architecture.md) and [verification](engineering-standards/references/verification.md) guides. It has no dependency on the learning profile, Obsidian, Notion or a particular framework.
+
+For [Codex](https://developers.openai.com/codex/skills/), choose one location per installation. Use `~/.agents/skills/` for personal use or `.agents/skills/` in a project for shared use. If you already keep this repository in `~/.codex/skills/` and Codex lists the skill, keep that setup.
+
+> $engineering-standards Add CSV export. Keep the existing visibility rules and test what happens when writing fails.
+
+> $engineering-standards Review this change for hidden coupling and regressions. Report findings without editing files.
+
+To make this a project convention, add the following line to the project's [AGENTS.md](https://developers.openai.com/codex/guides/agents-md/) where the skill is available.
+
+```markdown
+- Use $engineering-standards for software design, implementation, debugging, refactoring and code review.
+```
+
+## Getting started with mentoring
+
+For mentoring, install `learner-profile`, `task-mentor` and `obsidian-learning`. Add `programming-cards` for programming flashcards. For code tasks, `task-mentor` uses `engineering-standards` when available and falls back to its own checklist otherwise. The selected teaching mode still determines how much help to give.
 
 The [learner profile](learner-profile/SKILL.md) defines goals, motivation, feedback preferences and scope. If you reuse these skills, adapt the personal sections to your own needs. Remember that this repository is public.
 

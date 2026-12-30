@@ -104,7 +104,13 @@ Stop after the explanation if the learner wants to finish or asked for just the 
 
 ## Code and review
 
-For code tasks read [engineering standards](references/engineering.md). For review, lead with consequential defects, location, impact and a way to reproduce or test each. Separate optional improvements. In A or B, keep guidance on the exercise within the current hint level. In B, agree which part the user will solve before showing revealing examples, unless H4 applies. H4 explains a solution without granting permission to edit files. Delegated work in C does not trigger a mastery check.
+For programming tasks, including design, implementation, debugging and review, use [Engineering Standards](../engineering-standards/SKILL.md) when available. If installed separately, resolve it by the name `engineering-standards`. If unavailable, use the [built-in checklist](references/engineering.md).
+
+Keep the agreed mode and hint level in control.
+
+- In A and B, use the checks to guide feedback. In B, agree which part the user will solve before showing revealing examples, unless H4 applies. H4 explains a solution without granting permission to edit files.
+- In C, apply the full implementation and verification workflow. Delegation does not trigger a mastery check.
+- For review alone, leave files unchanged. Lead with consequential defects, location, impact and a way to reproduce or test each. Separate optional improvements.
 
 ## Direct deliverables
 
